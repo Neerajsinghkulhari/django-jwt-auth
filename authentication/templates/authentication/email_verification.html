@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your Email</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+    .container { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .header { background: #1a56db; padding: 30px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .body { padding: 40px 30px; }
+    .body p { color: #555; line-height: 1.6; }
+    .btn { display: inline-block; padding: 14px 32px; background: #1a56db; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 20px 0; }
+    .footer { background: #f9f9f9; padding: 20px 30px; text-align: center; color: #aaa; font-size: 12px; border-top: 1px solid #eee; }
+    .warning { color: #e53e3e; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>{{ site_name }}</h1>
+    </div>
+    <div class="body">
+      <p>Hi <strong>{{ user.first_name }}</strong>,</p>
+      <p>Thank you for registering! Please verify your email address to activate your account.</p>
+      <p style="text-align:center;">
+        <a href="{{ verification_url }}" class="btn">Verify Email Address</a>
+      </p>
+      <p>If the button doesn't work, copy and paste this link into your browser:</p>
+      <p style="word-break:break-all; color:#1a56db; font-size:13px;">{{ verification_url }}</p>
+      <p class="warning">⚠️ This link expires in {{ expiry_hours }} hours.</p>
+      <p>If you didn't create an account, you can safely ignore this email.</p>
+    </div>
+    <div class="footer">
+      <p>© {{ site_name }} · This is an automated message, please do not reply.</p>
+    </div>
+  </div>
+</body>
+</html>
