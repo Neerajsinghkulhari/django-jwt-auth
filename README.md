@@ -167,7 +167,3 @@ django-jwt-auth/
 ```
 
 ---
-
-## 📄 License
-
-MIT License — feel free to use this as a foundation for your projects.
